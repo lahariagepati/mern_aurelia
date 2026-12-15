@@ -1,0 +1,222 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+.aurelia-page {
+  background: #f8f5ef;
+  min-height: 100vh;
+  color: #30251e;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* HEADER */
+
+.veg-simple-header {
+  text-align: center;
+  padding: 65px 20px 45px;
+  background: #f1eadd;
+}
+
+.veg-eyebrow {
+  color: #a48656;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.veg-simple-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  margin: 0;
+  color: #30251e;
+}
+
+.veg-simple-header > p:last-child {
+  color: #827466;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+/* FOOD GRID */
+
+.veg-menu-section {
+  max-width: 1400px;
+  margin: auto;
+  padding: 55px 45px 75px;
+}
+
+.veg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+}
+
+/* FOOD CARD */
+
+.veg-dish-card {
+  background: #fffdf9;
+  border: 1px solid #e9dfd0;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.veg-dish-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(55, 38, 22, 0.12);
+}
+
+/* FOOD IMAGE */
+
+.veg-image-wrapper {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.veg-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.veg-dish-card:hover .veg-image-wrapper img {
+  transform: scale(1.06);
+}
+
+/* CARD CONTENT */
+
+.veg-card-body {
+  padding: 23px;
+}
+
+.veg-category {
+  color: #a48656;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.veg-card-body h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  margin: 9px 0;
+  color: #30251e;
+}
+
+.veg-description {
+  color: #887c70;
+  font-size: 12px;
+  line-height: 1.7;
+  min-height: 42px;
+}
+
+.veg-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 17px;
+}
+
+.veg-price {
+  font-size: 17px;
+  font-weight: 600;
+  color: #9b7744;
+}
+
+/* ADD TO CART BUTTON */
+
+.add-cart-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 15px;
+  background: #292019;
+  color: #fffaf1;
+  border: 1px solid #b99a68;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-cart-button:hover {
+  background: #b99a68;
+  color: #ffffff;
+  border-color: #b99a68;
+}
+
+.add-cart-button:active {
+  transform: scale(0.98);
+}
+
+/* FOOTER */
+
+.veg-simple-footer {
+  text-align: center;
+  padding: 35px 20px;
+  background: #30251e;
+  color: #f8f2e8;
+}
+
+.veg-simple-footer h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  margin: 0;
+}
+
+.veg-simple-footer p {
+  color: #c5a879;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin: 7px 0 12px;
+}
+
+.veg-simple-footer span {
+  color: #c9bcae;
+  font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .veg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .veg-menu-section {
+    padding: 40px 25px 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .veg-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .veg-simple-header {
+    padding: 45px 15px 35px;
+  }
+
+  .veg-simple-header h1 {
+    font-size: 34px;
+  }
+
+  .veg-menu-section {
+    padding: 30px 18px 45px;
+  }
+
+  .veg-image-wrapper {
+    height: 230px;
+  }
+}

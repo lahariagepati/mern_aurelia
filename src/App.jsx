@@ -1,0 +1,79 @@
+
+import {
+  BrowserRouter,
+  NavLink,
+  Navigate,
+  Route,
+  Routes
+} from "react-router-dom";
+
+import { useSelector } from "react-redux";
+
+import AboutUs from "./AboutUs";
+import Home from "./Home";
+import Nonveg from "./NonVeg";
+import Veg from "./Veg";
+import Dessert from "./Dessert";
+import Cart from "./Cart";
+
+import "./App.css";
+
+function App() {
+  const cartItems = useSelector((state) => state.cart);
+
+  const totalItems = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  return (
+    <BrowserRouter>
+      <div className="aurelia-app">
+
+        {/* NAVIGATION BAR */}
+        <nav className="aurelia-navbar">
+
+          <NavLink to="/home" className="aurelia-logo">
+            AURELIA
+            <span>THE ART OF DINING</span>
+          </NavLink>
+
+          <div className="aurelia-nav-links">
+            <NavLink to="/home">Home</NavLink>
+            <NavLink to="/veg">Vegetarian</NavLink>
+            <NavLink to="/nonveg">Non-Veg</NavLink>
+            <NavLink to="/dessert">Desserts</NavLink>
+            <NavLink to="/aboutus">About Us</NavLink>
+
+            <NavLink to="/cart">
+              Cart ({totalItems})
+            </NavLink>
+          </div>
+
+         
+
+        </nav>
+
+        {/* PAGE ROUTES */}
+        <Routes>
+          <Route
+            path="/"
+            element={<Navigate to="/home" replace />}
+          />
+
+          <Route path="/home" element={<Home />} />
+          <Route path="/veg" element={<Veg />} />
+          <Route path="/nonveg" element={<Nonveg />} />
+          <Route path="/dessert" element={<Dessert />} />
+          <Route path="/cart" element={<Cart />} />
+
+          <Route path="/aboutus" element={<AboutUs />} />
+          
+        </Routes>
+
+      </div>
+    </BrowserRouter>
+  );
+}
+
+export default App;
