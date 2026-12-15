@@ -1,7 +1,7 @@
 
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
-import "./NonVeg.css";
+import "./Nonveg.css";
 
 const nonVegDishes = [
   {

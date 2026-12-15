@@ -11,12 +11,12 @@ import { useSelector } from "react-redux";
 
 import AboutUs from "./AboutUs";
 import Home from "./Home";
-import Nonveg from "./NonVeg";
+import Nonveg from "./Nonveg";
 import Veg from "./Veg";
 import Dessert from "./Dessert";
 import Cart from "./Cart";
 
-import "./App.css";
+import "./app.css";
 
 function App() {
   const cartItems = useSelector((state) => state.cart);
