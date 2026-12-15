@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   NavLink,
@@ -11,7 +10,7 @@ import { useSelector } from "react-redux";
 
 import AboutUs from "./AboutUs";
 import Home from "./Home";
-import Nonveg from "./Nonveg";
+import Nonveg from "./Nonveg.jsx";
 import Veg from "./Veg";
 import Dessert from "./Dessert";
 import Cart from "./Cart";
