@@ -1,51 +1,61 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
+/* ==============================
+   NONVEG MAIN PAGE
+============================== */
+
 .aurelia-nonveg-page {
-  background: #f8f5ef;
+  width: 100%;
   min-height: 100vh;
-  color: #30251e;
-  font-family: 'DM Sans', sans-serif;
+  background: #f8f5ef;
+  color: #30231d;
+  font-family: "DM Sans", sans-serif;
+  overflow: hidden;
 }
 
-/* HEADER */
+/* ==============================
+   HEADER
+============================== */
 
 .nonveg-simple-header {
   text-align: center;
-  padding: 65px 20px 45px;
-  background: #f1eadd;
+  padding: 75px 20px 65px;
+  background: #30231d;
+  color: #fffaf2;
 }
 
 .nonveg-eyebrow {
-  color: #a48656;
   font-size: 11px;
   letter-spacing: 4px;
+  color: #c5a36b;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .nonveg-simple-header h1 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 48px;
   font-weight: 500;
-  letter-spacing: 3px;
-  margin: 0;
-  color: #30251e;
+  letter-spacing: 2px;
+  margin: 0 0 15px;
 }
 
 .nonveg-simple-header > p:last-child {
-  color: #827466;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 1px;
-  margin-top: 12px;
+  color: #d8cabb;
+  margin: 0;
 }
 
-/* FOOD GRID */
+/* ==============================
+   MENU SECTION
+============================== */
 
 .nonveg-menu-section {
   max-width: 1400px;
   margin: auto;
-  padding: 55px 45px 75px;
+  padding: 65px 55px;
 }
 
 .nonveg-grid {
@@ -54,26 +64,34 @@
   gap: 35px;
 }
 
-/* FOOD CARD */
+/* ==============================
+   FOOD CARD
+============================== */
 
 .nonveg-dish-card {
-  background: #fffdf9;
-  border: 1px solid #e9dfd0;
+  background: #ffffff;
+  border: 1px solid #e9e0d5;
+  border-radius: 5px;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .nonveg-dish-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 14px 30px rgba(55, 38, 22, 0.12);
+  box-shadow: 0 15px 35px rgba(48, 35, 29, 0.12);
 }
 
-/* FOOD IMAGE */
+/* ==============================
+   FOOD IMAGE
+============================== */
 
 .nonveg-image-wrapper {
   width: 100%;
-  height: 250px;
+  height: 245px;
   overflow: hidden;
+  background: #e8dfd3;
 }
 
 .nonveg-image-wrapper img {
@@ -81,120 +99,150 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s ease;
 }
 
 .nonveg-dish-card:hover .nonveg-image-wrapper img {
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
-/* CARD CONTENT */
+/* ==============================
+   CARD CONTENT
+============================== */
 
 .nonveg-card-body {
-  padding: 23px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .nonveg-category {
-  color: #a48656;
+  color: #b08b53;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
+  margin-bottom: 10px;
 }
 
 .nonveg-card-body h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
   font-weight: 600;
-  margin: 9px 0;
-  color: #30251e;
+  color: #30231d;
+  margin: 0 0 12px;
 }
 
 .nonveg-description {
-  color: #887c70;
-  font-size: 12px;
-  line-height: 1.7;
-  min-height: 42px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #82766c;
+  margin: 0 0 20px;
+  min-height: 70px;
 }
+
+/* ==============================
+   PRICE
+============================== */
 
 .nonveg-card-bottom {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-top: 17px;
+  justify-content: space-between;
+  border-top: 1px solid #eee7df;
+  padding-top: 15px;
+  margin-top: auto;
 }
 
 .nonveg-price {
-  font-size: 17px;
-  font-weight: 600;
-  color: #9b7744;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #a77c42;
 }
 
-/* ADD TO CART BUTTON */
+/* ==============================
+   ADD TO CART BUTTON
+============================== */
 
-.nonveg-add-cart-button {
+.nonveg-card-body button {
   width: 100%;
+  padding: 14px 20px;
   margin-top: 18px;
-  padding: 13px 15px;
-  background: #292019;
-  color: #fffaf1;
-  border: 1px solid #b99a68;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.nonveg-add-cart-button:hover {
-  background: #b99a68;
+  background: #30231d;
   color: #ffffff;
-  border-color: #b99a68;
+  border: 1px solid #30231d;
+  border-radius: 3px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s ease;
 }
 
-.nonveg-add-cart-button:active {
-  transform: scale(0.98);
+.nonveg-card-body button:hover {
+  background: #c5a36b;
+  color: #30231d;
+  border-color: #c5a36b;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(48, 35, 29, 0.15);
 }
 
-/* FOOTER */
+.nonveg-card-body button:active {
+  transform: scale(0.97);
+}
+
+/* ==============================
+   FOOTER
+============================== */
 
 .nonveg-simple-footer {
+  background: #30231d;
+  color: #fffaf2;
   text-align: center;
-  padding: 35px 20px;
-  background: #30251e;
-  color: #f8f2e8;
+  padding: 45px 20px;
 }
 
 .nonveg-simple-footer h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  font-weight: 500;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  font-weight: 600;
   letter-spacing: 5px;
-  margin: 0;
+  color: #c5a36b;
+  margin: 0 0 8px;
 }
 
 .nonveg-simple-footer p {
-  color: #c5a879;
-  font-size: 9px;
-  letter-spacing: 3px;
-  margin: 7px 0 12px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin: 0 0 15px;
 }
 
 .nonveg-simple-footer span {
-  color: #c9bcae;
-  font-size: 11px;
+  font-size: 12px;
+  color: #cbbcaf;
+  letter-spacing: 1px;
 }
 
-/* RESPONSIVE DESIGN */
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
 
 @media (max-width: 1000px) {
   .nonveg-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
   }
 
   .nonveg-menu-section {
-    padding: 40px 25px 60px;
+    padding: 50px 30px;
+  }
+
+  .nonveg-simple-header h1 {
+    font-size: 40px;
   }
 }
 
@@ -204,19 +252,27 @@
     gap: 25px;
   }
 
+  .nonveg-menu-section {
+    padding: 35px 18px;
+  }
+
   .nonveg-simple-header {
-    padding: 45px 15px 35px;
+    padding: 55px 15px;
   }
 
   .nonveg-simple-header h1 {
-    font-size: 34px;
-  }
-
-  .nonveg-menu-section {
-    padding: 30px 18px 45px;
+    font-size: 32px;
   }
 
   .nonveg-image-wrapper {
     height: 230px;
+  }
+
+  .nonveg-card-body {
+    padding: 20px;
+  }
+
+  .nonveg-card-body h2 {
+    font-size: 25px;
   }
 }

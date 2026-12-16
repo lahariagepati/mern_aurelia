@@ -1,4 +1,5 @@
-
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
 import "./Veg.css";
@@ -286,12 +287,15 @@ function Veg() {
                 </div>
 
                 <button
-                  className="add-cart-button"
-                  onClick={() => dispatch(addToCart(dish))}
-                >
-                  ADD TO CART
-                </button>
-
+  className="add-cart-button"
+  onClick={() => {
+    dispatch(addToCart(dish));
+    toast.success(`${dish.name} added to cart!`);
+  }}
+>
+  Add to Cart
+</button>
+               
               </div>
             </article>
           ))}
@@ -304,6 +308,13 @@ function Veg() {
         <p>THE ART OF DINING</p>
         <span>Crafted with elegance. Served with love.</span>
       </footer>
+      <ToastContainer
+  position="top-right"
+  autoClose={2500}
+  theme="light"
+  closeOnClick
+  pauseOnHover
+/>
 
     </main>
   );

@@ -1,6 +1,9 @@
 
+import React from "react";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import "./Dessert.css";
 
 const desserts = [
@@ -249,49 +252,78 @@ const desserts = [
 function Dessert() {
   const dispatch = useDispatch();
 
+  const handleAddToCart = (dish) => {
+    dispatch(addToCart(dish));
+    toast.success(`${dish.name} added to cart!`);
+  };
+
   return (
-    <main className="aurelia-dessert-page">
-      <header className="dessert-simple-header">
-        <p className="dessert-eyebrow">AURELIA PATISSERIE</p>
-        <h1>THE DESSERT COLLECTION</h1>
-        <p>A little sweetness, a lasting impression.</p>
-      </header>
+    <>
+      <main className="aurelia-dessert-page">
 
-      <section className="dessert-menu-section">
-        <div className="dessert-grid">
-          {desserts.map((dish) => (
-            <article className="dessert-card" key={dish.id}>
-              <div className="dessert-image-wrapper">
-                <img src={dish.image} alt={dish.name} />
-              </div>
+        <header className="dessert-simple-header">
+          <p className="dessert-eyebrow">AURELIA PATISSERIE</p>
+          <h1>THE DESSERT COLLECTION</h1>
+          <p>A little sweetness, a lasting impression.</p>
+        </header>
 
-              <div className="dessert-card-body">
-                <span className="dessert-category">{dish.category}</span>
-                <h2>{dish.name}</h2>
-                <p className="dessert-description">{dish.desc}</p>
+        <section className="dessert-menu-section">
+          <div className="dessert-grid">
 
-                <div className="dessert-card-bottom">
-                  <span className="dessert-price">₹{dish.price}</span>
+            {desserts.map((dish) => (
+              <article className="dessert-card" key={dish.id}>
+
+                <div className="dessert-image-wrapper">
+                  <img src={dish.image} alt={dish.name} />
                 </div>
 
-                <button
-                  className="dessert-add-cart-button"
-                  onClick={() => dispatch(addToCart(dish))}
-                >
-                  ADD TO CART
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+                <div className="dessert-card-body">
 
-      <footer className="dessert-simple-footer">
-        <h2>AURELIA</h2>
-        <p>THE ART OF DINING</p>
-        <span>Crafted with elegance. Served with love.</span>
-      </footer>
-    </main>
+                  <span className="dessert-category">
+                    {dish.category}
+                  </span>
+
+                  <h2>{dish.name}</h2>
+
+                  <p className="dessert-description">
+                    {dish.desc}
+                  </p>
+
+                  <div className="dessert-card-bottom">
+                    <span className="dessert-price">
+                      ₹{dish.price}
+                    </span>
+                  </div>
+
+                  <button
+                    onClick={() => handleAddToCart(dish)}
+                  >
+                    Add to Cart
+                  </button>
+
+                </div>
+              </article>
+            ))}
+
+          </div>
+        </section>
+
+        <footer className="dessert-simple-footer">
+          <h2>AURELIA</h2>
+          <p>THE ART OF DINING</p>
+          <span>Crafted with elegance. Served with love.</span>
+        </footer>
+
+      </main>
+
+      <ToastContainer
+        position="bottom-center"
+        autoClose={2000}
+        closeOnClick
+        pauseOnHover={false}
+        theme="light"
+      />
+    </>
   );
 }
 

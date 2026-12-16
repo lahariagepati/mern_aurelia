@@ -220,3 +220,17 @@
     height: 230px;
   }
 }
+.Toastify__toast {
+  font-family: "DM Sans", sans-serif;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.Toastify__toast--success {
+  background: #30231d;
+  color: #fff;
+}
+
+.Toastify__progress-bar--success {
+  background: #c5a36b;
+}

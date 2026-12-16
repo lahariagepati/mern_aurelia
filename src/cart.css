@@ -1,0 +1,24 @@
+.Toastify__toast {
+  font-family: "DM Sans", sans-serif;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.Toastify__toast--success {
+  background: #30231d;
+  color: #fff;
+}
+
+.Toastify__toast--info {
+  background: #9e7841;
+  color: #fff;
+}
+
+.Toastify__toast--warning {
+  background: #8b642d;
+  color: #fff;
+}
+
+.Toastify__progress-bar {
+  background: #c5a36b;
+}

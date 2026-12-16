@@ -1,6 +1,9 @@
 
+import React from "react";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import "./Nonveg.css";
 
 const nonVegDishes = [
@@ -249,64 +252,82 @@ const nonVegDishes = [
 function Nonveg() {
   const dispatch = useDispatch();
 
+  const handleAddToCart = (dish) => {
+    dispatch(addToCart(dish));
+    toast.success(`${dish.name} added to cart!`);
+  };
+
   return (
-    <main className="aurelia-nonveg-page">
+    <>
+      <main className="aurelia-nonveg-page">
 
-      <header className="nonveg-simple-header">
-        <p className="nonveg-eyebrow">AURELIA SIGNATURE COLLECTION</p>
-        <h1>THE NON-VEGETARIAN COLLECTION</h1>
-        <p>Bold flavours. Exquisite experiences.</p>
-      </header>
+        <header className="nonveg-simple-header">
+          <p className="nonveg-eyebrow">
+            AURELIA SIGNATURE COLLECTION
+          </p>
 
-      <section className="nonveg-menu-section">
-        <div className="nonveg-grid">
+          <h1>THE NON-VEGETARIAN COLLECTION</h1>
 
-          {nonVegDishes.map((dish) => (
-            <article className="nonveg-dish-card" key={dish.id}>
+          <p>Bold flavours. Exquisite experiences.</p>
+        </header>
 
-              <div className="nonveg-image-wrapper">
-                <img src={dish.image} alt={dish.name} />
-              </div>
+        <section className="nonveg-menu-section">
+          <div className="nonveg-grid">
 
-              <div className="nonveg-card-body">
+            {nonVegDishes.map((dish) => (
+              <article className="nonveg-dish-card" key={dish.id}>
 
-                <span className="nonveg-category">
-                  {dish.category}
-                </span>
-
-                <h2>{dish.name}</h2>
-
-                <p className="nonveg-description">
-                  {dish.desc}
-                </p>
-
-                <div className="nonveg-card-bottom">
-                  <span className="nonveg-price">
-                    ₹{dish.price}
-                  </span>
+                <div className="nonveg-image-wrapper">
+                  <img src={dish.image} alt={dish.name} />
                 </div>
 
-                <button
-                  className="nonveg-add-cart-button"
-                  onClick={() => dispatch(addToCart(dish))}
-                >
-                  ADD TO CART
-                </button>
+                <div className="nonveg-card-body">
 
-              </div>
-            </article>
-          ))}
+                  <span className="nonveg-category">
+                    {dish.category}
+                  </span>
 
-        </div>
-      </section>
+                  <h2>{dish.name}</h2>
 
-      <footer className="nonveg-simple-footer">
-        <h2>AURELIA</h2>
-        <p>THE ART OF DINING</p>
-        <span>Crafted with elegance. Served with love.</span>
-      </footer>
+                  <p className="nonveg-description">
+                    {dish.desc}
+                  </p>
 
-    </main>
+                  <div className="nonveg-card-bottom">
+                    <span className="nonveg-price">
+                      ₹{dish.price}
+                    </span>
+                  </div>
+
+                  <button
+                    onClick={() => handleAddToCart(dish)}
+                  >
+                    Add to Cart
+                  </button>
+
+                </div>
+              </article>
+            ))}
+
+          </div>
+        </section>
+
+        <footer className="nonveg-simple-footer">
+          <h2>AURELIA</h2>
+          <p>THE ART OF DINING</p>
+          <span>Crafted with elegance. Served with love.</span>
+        </footer>
+
+      </main>
+
+      <ToastContainer
+        position="bottom-center"
+        autoClose={2000}
+        closeOnClick
+        pauseOnHover={false}
+        theme="light"
+      />
+    </>
   );
 }
 

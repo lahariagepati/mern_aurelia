@@ -6,14 +6,20 @@ import {
   Routes
 } from "react-router-dom";
 
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import { useSelector } from "react-redux";
 
 import AboutUs from "./AboutUs";
 import Home from "./Home";
 import Nonveg from "./Nonveg.jsx";
 import Veg from "./Veg";
-import Dessert from "./Dessert";
 import Cart from "./Cart";
+import Dessert from "./Dessert";
+
+
+
 
 import "./app.css";
 
@@ -49,8 +55,6 @@ function App() {
             </NavLink>
           </div>
 
-         
-
         </nav>
 
         {/* PAGE ROUTES */}
@@ -65,10 +69,19 @@ function App() {
           <Route path="/nonveg" element={<Nonveg />} />
           <Route path="/dessert" element={<Dessert />} />
           <Route path="/cart" element={<Cart />} />
-
           <Route path="/aboutus" element={<AboutUs />} />
-          
+
+         
+<Route path="/cart" element={<Cart />} />
+
+          <Route
+            path="*"
+            element={<Navigate to="/home" replace />}
+          />
         </Routes>
+
+        {/* TOAST NOTIFICATIONS */}
+        <ToastContainer position="bottom-center" autoClose={2000} />
 
       </div>
     </BrowserRouter>
