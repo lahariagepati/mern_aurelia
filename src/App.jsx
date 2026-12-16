@@ -21,7 +21,7 @@ import Dessert from "./Dessert";
 
 
 
-import "./app.css";
+import "./App.css";
 
 function App() {
   const cartItems = useSelector((state) => state.cart);
