@@ -308,14 +308,8 @@ function Veg() {
         <p>THE ART OF DINING</p>
         <span>Crafted with elegance. Served with love.</span>
       </footer>
-      <ToastContainer
-  position="top-right"
-  autoClose={2500}
-  theme="light"
-  closeOnClick
-  pauseOnHover
-/>
-
+      <ToastContainer position="bottom-center" autoClose={1000} />
+	
     </main>
   );
 }

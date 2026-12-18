@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import QRCode from "react-qr-code";
@@ -17,7 +16,6 @@ import "./Cart.css";
 
 function Cart() {
   const dispatch = useDispatch();
-
   const cartItems = useSelector((state) => state.cart);
 
   const totalAmount = cartItems.reduce(
@@ -25,36 +23,61 @@ function Cart() {
     0
   );
 
+  const totalItems = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   const upiLink = `upi://pay?pa=9177448097@ybl&pn=srinitha&am=${totalAmount.toFixed(2)}&cu=INR`;
 
+  // REMOVE ITEM
   const handleRemove = (dish) => {
     dispatch(removeFromCart(dish.id));
-    toast.success(`${dish.name} removed from cart!`);
+
+    toast.success(`${dish.name} removed from cart!`, {
+      autoClose: 2500
+    });
   };
 
+  // CLEAR CART
   const handleClearCart = () => {
     if (cartItems.length === 0) return;
 
     dispatch(clearCart());
-    toast.info("Your cart has been cleared!");
+
+    toast.info("Your cart has been cleared!", {
+      autoClose: 2500
+    });
   };
 
+  // INCREASE QUANTITY
   const handleIncrease = (dish) => {
     dispatch(increaseQuantity(dish.id));
-    toast.success("Quantity increased!");
+
+    toast.success("Quantity increased!", {
+      autoClose: 2000
+    });
   };
 
+  // DECREASE QUANTITY
   const handleDecrease = (dish) => {
     if (dish.quantity > 1) {
       dispatch(decreaseQuantity(dish.id));
-      toast.info("Quantity decreased!");
+
+      toast.info("Quantity decreased!", {
+        autoClose: 2000
+      });
     } else {
-      toast.warning("Minimum quantity is 1. Remove the item instead.");
+      toast.warning("Minimum quantity is 1. Remove the item instead.", {
+        autoClose: 2500
+      });
     }
   };
 
   return (
     <div className="cart-page">
+
+      {/* PAGE HEADING */}
 
       <div className="cart-heading">
         <span>YOUR SELECTION</span>
@@ -64,7 +87,10 @@ function Cart() {
 
       {cartItems.length === 0 ? (
 
+        /* EMPTY CART */
+
         <div className="empty-cart">
+          <div className="empty-cart-icon">♡</div>
           <h2>Your Cart is Empty</h2>
           <p>Discover something delicious from our menu.</p>
         </div>
@@ -72,6 +98,8 @@ function Cart() {
       ) : (
 
         <div className="cart-layout">
+
+          {/* CART ITEMS */}
 
           <div className="cart-items">
 
@@ -93,11 +121,14 @@ function Cart() {
                     ₹{dish.price}
                   </p>
 
+                  {/* QUANTITY */}
+
                   <div className="quantity-controls">
 
                     <button
                       type="button"
                       onClick={() => handleDecrease(dish)}
+                      aria-label="Decrease quantity"
                     >
                       −
                     </button>
@@ -107,11 +138,14 @@ function Cart() {
                     <button
                       type="button"
                       onClick={() => handleIncrease(dish)}
+                      aria-label="Increase quantity"
                     >
                       +
                     </button>
 
                   </div>
+
+                  {/* REMOVE */}
 
                   <button
                     type="button"
@@ -141,12 +175,7 @@ function Cart() {
 
             <div className="summary-row">
               <span>Total Items</span>
-              <span>
-                {cartItems.reduce(
-                  (total, item) => total + item.quantity,
-                  0
-                )}
-              </span>
+              <span>{totalItems}</span>
             </div>
 
             <div className="summary-row">
@@ -169,7 +198,7 @@ function Cart() {
               Clear Entire Cart
             </button>
 
-            {/* UPI QR PAYMENT */}
+            {/* UPI PAYMENT */}
 
             <div className="qr-payment">
 
@@ -185,9 +214,7 @@ function Cart() {
                 />
               </div>
 
-              <h3>
-                Pay ₹{totalAmount.toFixed(2)}
-              </h3>
+              <h3>Pay ₹{totalAmount.toFixed(2)}</h3>
 
               <p className="upi-name">
                 UPI: 9177448097@ybl
@@ -201,16 +228,10 @@ function Cart() {
 
       )}
 
-      {/* TOAST NOTIFICATIONS */}
+      {/* AUTOMATIC TOAST NOTIFICATIONS */}
 
-      <ToastContainer
-        position="top-right"
-        autoClose={2500}
-        theme="light"
-        closeOnClick
-        pauseOnHover
-      />
-
+      <ToastContainer position="bottom-center" autoClose={2000} />
+	
     </div>
   );
 }

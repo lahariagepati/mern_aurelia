@@ -320,13 +320,8 @@ function Nonveg() {
 
       </main>
 
-      <ToastContainer
-        position="bottom-center"
-        autoClose={2000}
-        closeOnClick
-        pauseOnHover={false}
-        theme="light"
-      />
+      <ToastContainer position="bottom-center" autoClose={2000} />
+	
     </>
   );
 }

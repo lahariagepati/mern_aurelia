@@ -17,11 +17,8 @@ import Nonveg from "./Nonveg.jsx";
 import Veg from "./Veg";
 import Cart from "./Cart";
 import Dessert from "./Dessert";
-
-
-
-
 import "./App.css";
+import CoolDrinks from "./CoolDrinks.jsx";
 
 function App() {
   const cartItems = useSelector((state) => state.cart);
@@ -48,10 +45,10 @@ function App() {
             <NavLink to="/veg">Vegetarian</NavLink>
             <NavLink to="/nonveg">Non-Veg</NavLink>
             <NavLink to="/dessert">Desserts</NavLink>
+             <NavLink to="/cooldrinks">CoolDrinks</NavLink>
             <NavLink to="/aboutus">About Us</NavLink>
-
-            <NavLink to="/cart">
-              Cart ({totalItems})
+            <NavLink to="/cart">Cart ({totalItems})
+           
             </NavLink>
           </div>
 
@@ -69,6 +66,8 @@ function App() {
           <Route path="/nonveg" element={<Nonveg />} />
           <Route path="/dessert" element={<Dessert />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/cooldrinks" element={<CoolDrinks/>} />
+
           <Route path="/aboutus" element={<AboutUs />} />
 
          
