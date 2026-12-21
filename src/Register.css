@@ -1,0 +1,112 @@
+.register-form {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  margin: 60px auto;
+  padding: 36px;
+
+  background: linear-gradient(145deg, #ffffff, #faf5e9);
+  border: 1px solid #e4d3b3;
+  border-top: 4px solid #c9a66b;
+  border-radius: 18px;
+  box-shadow: 0 16px 45px rgba(54, 40, 20, 0.12);
+
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.register-form h2 {
+  margin: 0 0 24px;
+  color: #191714;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 38px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.register-form label {
+  color: #584a36;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.register-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 15px;
+  margin-top: 8px;
+
+  background: #fffdf8;
+  color: #302b25;
+  font-family: inherit;
+  font-size: 15px;
+
+  border: 1px solid #d8cbb4;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-form input::placeholder {
+  color: #8a8175;
+}
+
+.register-form input:focus {
+  outline: none;
+  border-color: #a78243;
+  box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.22);
+}
+
+.register-form span {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.register-form button[type="submit"] {
+  width: 100%;
+  padding: 14px 20px;
+
+  background: linear-gradient(135deg, #30271e, #191714);
+  color: #e8d3a8;
+  border: 1px solid #c9a66b;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  transition: background 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.register-form button[type="submit"]:hover {
+  background: #3c3022;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(48, 39, 30, 0.2);
+}
+
+.register-form button[type="submit"]:focus-visible {
+  outline: 2px solid #a78243;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .register-form {
+    margin: 30px auto;
+    padding: 24px;
+  }
+
+  .register-form h2 {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-form input,
+  .register-form button[type="submit"] {
+    transition: none;
+  }
+}

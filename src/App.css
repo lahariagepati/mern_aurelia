@@ -1,253 +1,62 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
-
-/* GLOBAL APP STYLES */
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
-  background: #f8f5ef;
-  color: #30251d;
-  font-family: 'DM Sans', sans-serif;
+  font-family: Arial, sans-serif;
+  background-color: #fffaf3;
+  color: #29231e;
 }
 
-button,
-input {
-  font-family: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  text-decoration: none;
-}
-
-.aurelia-app {
-  width: 100%;
-  min-height: 100vh;
-  background: #f8f5ef;
-}
-
-/* NAVIGATION BAR */
-
-.aurelia-navbar {
-  width: 100%;
-  min-height: 90px;
-  padding: 15px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  background: #292019;
-  border-bottom: 1px solid rgba(215, 189, 145, 0.3);
-  position: relative;
-  z-index: 100;
-}
-
-/* LOGO */
-
-.aurelia-logo {
-  display: flex;
-  flex-direction: column;
-  color: #d8bd8c;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 35px;
-  font-weight: 600;
-  letter-spacing: 6px;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.aurelia-logo span {
-  margin-top: 7px;
-  color: #e8d9bf;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
-  font-weight: 400;
-  letter-spacing: 3px;
-}
-
-/* NAVIGATION LINKS */
-
-.aurelia-nav-links {
+.navbar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 24px;
+  background-color: #191613;
+  border-bottom: 2px solid #c9a45c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.aurelia-nav-links a {
-  position: relative;
-  padding: 10px 0;
-  color: #eee3d2;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 1px;
-  transition: color 0.3s ease;
-  white-space: nowrap;
-}
-
-.aurelia-nav-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 3px;
-  width: 0;
-  height: 1px;
-  background: #d8bd8c;
-  transition: width 0.3s ease;
-}
-
-.aurelia-nav-links a:hover,
-.aurelia-nav-links a.active {
-  color: #d8bd8c;
-}
-
-.aurelia-nav-links a:hover::after,
-.aurelia-nav-links a.active::after {
-  width: 100%;
-}
-
-/* OUR STORY BUTTON */
-
-.aurelia-reserve {
-  padding: 12px 18px;
-  border: 1px solid #b99a68;
-  color: #d8bd8c;
-  font-size: 9px;
+.navbar a {
+  color: #fffaf3;
+  text-decoration: none;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 2px;
-  white-space: nowrap;
-  transition: all 0.3s ease;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.aurelia-reserve:hover {
-  background: #b99a68;
-  color: #292019;
+.navbar a:hover,
+.navbar a:focus-visible {
+  background-color: #c9a45c;
+  color: #191613;
 }
 
-/* CART PAGE */
-
-.cart-page {
-  min-height: 80vh;
-  padding: 60px 8%;
-  background: #f8f4ec;
-  color: #292019;
+/* Highlight the Register link */
+.navbar a[href="/register"] {
+  background-color: #c9a45c;
+  color: #191613;
 }
 
-.cart-page h1 {
-  margin-bottom: 10px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 42px;
-  letter-spacing: 3px;
+.navbar a[href="/register"]:hover {
+  background-color: #e4c47d;
 }
 
-.cart-page > p {
-  margin-bottom: 35px;
-  color: #9b805b;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-.cart-item {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  padding: 22px 0;
-  border-bottom: 1px solid #d8cbb7;
-}
-
-.cart-item img {
-  width: 130px;
-  height: 110px;
-  object-fit: cover;
-}
-
-.cart-item h3 {
-  margin-bottom: 8px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-}
-
-.cart-item p {
-  margin: 5px 0;
-  color: #786b5d;
-  font-size: 13px;
-}
-
-.cart-page h2 {
-  margin-top: 30px;
-  color: #9b805b;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-}
-
-/* RESPONSIVE NAVIGATION */
-
-@media (max-width: 1050px) {
-  .aurelia-navbar {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 20px 4%;
+/* Mobile navigation */
+@media (max-width: 600px) {
+  .navbar {
+    gap: 6px;
+    padding: 12px;
   }
 
-  .aurelia-nav-links {
-    gap: 18px;
-  }
-
-  .aurelia-logo {
-    font-size: 30px;
-  }
-}
-
-@media (max-width: 700px) {
-  .aurelia-navbar {
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .aurelia-nav-links {
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-  }
-
-  .aurelia-nav-links a {
-    font-size: 10px;
-  }
-
-  .aurelia-reserve {
-    display: none;
-  }
-
-  .cart-page {
-    padding: 35px 5%;
-  }
-
-  .cart-page h1 {
-    font-size: 32px;
-  }
-
-  .cart-item {
-    gap: 15px;
-  }
-
-  .cart-item img {
-    width: 95px;
-    height: 90px;
-  }
-
-  .cart-item h3 {
-    font-size: 19px;
+  .navbar a {
+    font-size: 14px;
+    padding: 8px 12px;
   }
 }
