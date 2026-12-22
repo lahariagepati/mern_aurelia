@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
@@ -6,6 +5,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./Nonveg.css";
 
+// Store the non-vegetarian dishes and their details for the menu.
 const nonVegDishes = [
   {
     id: 201,
@@ -249,9 +249,12 @@ const nonVegDishes = [
   }
 ];
 
+// This component displays the non-vegetarian menu and lets customers add dishes to the cart.
 function Nonveg() {
+  // This hook gives the component a way to send actions to the Redux store.
   const dispatch = useDispatch();
 
+  // Add the selected dish to the cart and show a confirmation message.
   const handleAddToCart = (dish) => {
     dispatch(addToCart(dish));
     toast.success(`${dish.name} added to cart!`);
@@ -261,6 +264,7 @@ function Nonveg() {
     <>
       <main className="aurelia-nonveg-page">
 
+        {/* Show the menu title and a short introduction. */}
         <header className="nonveg-simple-header">
           <p className="nonveg-eyebrow">
             AURELIA SIGNATURE COLLECTION
@@ -271,9 +275,11 @@ function Nonveg() {
           <p>Bold flavours. Exquisite experiences.</p>
         </header>
 
+        {/* Display the dishes as a grid of cards. */}
         <section className="nonveg-menu-section">
           <div className="nonveg-grid">
 
+            {/* Create one card for each dish in the list. */}
             {nonVegDishes.map((dish) => (
               <article className="nonveg-dish-card" key={dish.id}>
 
@@ -299,6 +305,7 @@ function Nonveg() {
                     </span>
                   </div>
 
+                  {/* Add this dish to the cart when clicked. */}
                   <button
                     onClick={() => handleAddToCart(dish)}
                   >
@@ -312,6 +319,7 @@ function Nonveg() {
           </div>
         </section>
 
+        {/* Show the Aurelia name and closing message at the bottom of the page. */}
         <footer className="nonveg-simple-footer">
           <h2>AURELIA</h2>
           <p>THE ART OF DINING</p>
@@ -320,8 +328,9 @@ function Nonveg() {
 
       </main>
 
+      {/* Show a temporary message after a dish is added to the cart. */}
       <ToastContainer position="bottom-center" autoClose={2000} />
-	
+
     </>
   );
 }

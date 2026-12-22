@@ -1,14 +1,14 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
 
-
-      function Home() {
+// This component displays the home page and links to other pages.
+function Home() {
+  // This component only shows page content, so it does not need hooks.
   return (
     <div className="home">
 
-      {/* HERO SECTION */}
+      {/* Introduce Aurelia and link to the menu. */}
       <section className="hero">
         <div className="hero-content">
           <p className="tagline">AN EXPERIENCE BEYOND TASTE</p>
@@ -25,13 +25,14 @@ import "./Home.css";
           </Link>
         </div>
 
+        {/* Show short messages beneath the main introduction. */}
         <div className="hero-bottom">
           <span>EST. WITH LOVE</span>
           <span>GOOD FOOD. BEAUTIFUL MOMENTS.</span>
         </div>
       </section>
 
-      {/* FOOD VARIETIES */}
+      {/* Introduce the food categories and link to each menu. */}
       <section className="varieties">
         <div className="variety-heading">
           <p className="section-tag">A WORLD OF FLAVORS</p>
@@ -43,6 +44,7 @@ import "./Home.css";
 
         <div className="food-cards">
 
+          {/* This card links to the vegetarian menu. */}
           <Link to="/veg" className="food-card">
             <img
               src="https://images.unsplash.com/photo-1547592180-85f173990554"
@@ -56,6 +58,7 @@ import "./Home.css";
             </div>
           </Link>
 
+          {/* This card links to the non-vegetarian menu. */}
           <Link to="/nonveg" className="food-card">
             <img
               src="https://images.unsplash.com/photo-1544025162-d76694265947"
@@ -69,6 +72,7 @@ import "./Home.css";
             </div>
           </Link>
 
+          {/* This card links to the dessert menu. */}
           <Link to="/dessert" className="food-card">
             <img
               src="https://images.unsplash.com/photo-1488477181946-6428a0291777"
@@ -85,20 +89,21 @@ import "./Home.css";
         </div>
       </section>
 
-      {/* EXPERIENCE SECTION */}
+      {/* Share a message about the dining experience and link to About Us. */}
       <section className="experience">
         <p>THE AURELIA EXPERIENCE</p>
-        <h2>Good Food is an Art.<br />
+        <h2>
+          Good Food is an Art.<br />
           <span>We Make it Beautiful.</span>
         </h2>
         <Link to="/aboutus">KNOW MORE ABOUT US →</Link>
       </section>
 
-      {/* FOOTER */}
+      {/* Show the Aurelia name, tagline, and copyright notice. */}
       <footer className="home-footer">
         <h2>AURELIA<span>.</span></h2>
         <p>Where every flavor tells a story.</p>
-        
+
         <small>© 2026 AURELIA. ALL RIGHTS RESERVED.</small>
       </footer>
 

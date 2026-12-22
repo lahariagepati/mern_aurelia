@@ -1,22 +1,26 @@
 import React from "react";
 import "./AboutUs.css";
 
+// This component displays the About Us page for Aurelia.
 function AboutUs() {
+  // The page uses fixed content, so it does not need any React hooks.
   return (
     <div className="about-page">
-
-      {/* HERO SECTION */}
+      {/* This section introduces Aurelia with a title and short message. */}
       <section className="about-hero">
         <div className="about-hero-overlay">
           <span className="about-label">THE STORY OF AURELIA</span>
-          <h1>More Than a Meal.<br /><span>A Beautiful Experience.</span></h1>
+          <h1>
+            More Than a Meal.<br />
+            <span>A Beautiful Experience.</span>
+          </h1>
           <p>
             Where passion meets perfection, and every flavour tells a story.
           </p>
         </div>
       </section>
 
-      {/* INTRODUCTION */}
+      {/* This section shares Aurelia's story alongside a restaurant photo. */}
       <section className="about-intro">
         <div className="about-intro-image">
           <img
@@ -27,7 +31,9 @@ function AboutUs() {
 
         <div className="about-intro-content">
           <span className="about-label">WELCOME TO AURELIA</span>
-          <h2>A Taste of <span>Elegance</span></h2>
+          <h2>
+            A Taste of <span>Elegance</span>
+          </h2>
           <p>
             AURELIA was born from a simple belief: dining should be an
             experience that stays with you long after the last bite.
@@ -45,7 +51,7 @@ function AboutUs() {
         </div>
       </section>
 
-      {/* OUR PHILOSOPHY */}
+      {/* This section describes Aurelia's values in three cards. */}
       <section className="about-philosophy">
         <span className="about-label">WHAT MAKES US SPECIAL</span>
         <h2>Our Philosophy</h2>
@@ -58,8 +64,8 @@ function AboutUs() {
             <span>01</span>
             <h3>Fresh Ingredients</h3>
             <p>
-              We believe exceptional flavours begin with fresh,
-              carefully selected ingredients.
+              We believe exceptional flavours begin with fresh, carefully
+              selected ingredients.
             </p>
           </div>
 
@@ -67,8 +73,8 @@ function AboutUs() {
             <span>02</span>
             <h3>Artful Cooking</h3>
             <p>
-              Every plate is thoughtfully prepared, combining creativity
-              with culinary craftsmanship.
+              Every plate is thoughtfully prepared, combining creativity with
+              culinary craftsmanship.
             </p>
           </div>
 
@@ -76,22 +82,25 @@ function AboutUs() {
             <span>03</span>
             <h3>Warm Hospitality</h3>
             <p>
-              We create a welcoming atmosphere where every guest feels
-              special and every visit matters.
+              We create a welcoming atmosphere where every guest feels special
+              and every visit matters.
             </p>
           </div>
         </div>
       </section>
 
-      {/* FOOD EXPERIENCE */}
+      {/* This section describes the dining experience and shows the interior. */}
       <section className="about-experience">
         <div className="about-experience-content">
           <span className="about-label">THE AURELIA EXPERIENCE</span>
-          <h2>Crafted with Passion.<br /><span>Served with Love.</span></h2>
+          <h2>
+            Crafted with Passion.<br />
+            <span>Served with Love.</span>
+          </h2>
           <p>
-            Whether it is a relaxed lunch, a family celebration,
-            a romantic dinner or a sweet ending to your day,
-            AURELIA makes every occasion feel extraordinary.
+            Whether it is a relaxed lunch, a family celebration, a romantic
+            dinner or a sweet ending to your day, AURELIA makes every occasion
+            feel extraordinary.
           </p>
         </div>
 
@@ -103,13 +112,15 @@ function AboutUs() {
         </div>
       </section>
 
-      {/* FINAL SECTION */}
+      {/* This final section ends the page with an invitation to visit. */}
       <section className="about-quote">
         <span>✦</span>
-        <h2>Every visit tells a story.<br />Let yours begin here.</h2>
+        <h2>
+          Every visit tells a story.<br />
+          Let yours begin here.
+        </h2>
         <p>EXPERIENCE THE ART OF DINING</p>
       </section>
-
     </div>
   );
 }

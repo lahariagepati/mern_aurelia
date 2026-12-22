@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
@@ -6,6 +5,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./Dessert.css";
 
+// Store the desserts and their details for display on the page.
 const desserts = [
   {
     id: 101,
@@ -249,9 +249,12 @@ const desserts = [
   }
 ];
 
+// This component displays the dessert menu and lets customers add desserts to the cart.
 function Dessert() {
+  // This hook gives the component a way to send actions to the Redux store.
   const dispatch = useDispatch();
 
+  // Add the selected dessert to the cart and show a confirmation message.
   const handleAddToCart = (dish) => {
     dispatch(addToCart(dish));
     toast.success(`${dish.name} added to cart!`);
@@ -261,15 +264,18 @@ function Dessert() {
     <>
       <main className="aurelia-dessert-page">
 
+        {/* Show the dessert page title and introduction. */}
         <header className="dessert-simple-header">
           <p className="dessert-eyebrow">AURELIA PATISSERIE</p>
           <h1>THE DESSERT COLLECTION</h1>
           <p>A little sweetness, a lasting impression.</p>
         </header>
 
+        {/* Display the desserts as a grid of cards. */}
         <section className="dessert-menu-section">
           <div className="dessert-grid">
 
+            {/* Create one card for each dessert in the list. */}
             {desserts.map((dish) => (
               <article className="dessert-card" key={dish.id}>
 
@@ -295,6 +301,7 @@ function Dessert() {
                     </span>
                   </div>
 
+                  {/* Add this dessert to the cart when clicked. */}
                   <button
                     onClick={() => handleAddToCart(dish)}
                   >
@@ -308,6 +315,7 @@ function Dessert() {
           </div>
         </section>
 
+        {/* Show the Aurelia name and closing message at the bottom of the page. */}
         <footer className="dessert-simple-footer">
           <h2>AURELIA</h2>
           <p>THE ART OF DINING</p>
@@ -316,8 +324,9 @@ function Dessert() {
 
       </main>
 
-     <ToastContainer position="bottom-center" autoClose={2000} />
-	
+      {/* Show temporary messages after a dessert is added to the cart. */}
+      <ToastContainer position="bottom-center" autoClose={2000} />
+
     </>
   );
 }

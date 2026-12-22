@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
 import "./Veg.css";
 
+// Store the vegetarian dishes and their details for the menu.
 const vegDishes = [
   {
     id: 1,
@@ -247,21 +248,26 @@ const vegDishes = [
   }
 ];
 
+// This component displays the vegetarian menu and lets customers add dishes to the cart.
 function Veg() {
+  // This hook gives the component a way to send actions to the Redux store.
   const dispatch = useDispatch();
 
   return (
     <main className="aurelia-page">
 
+      {/* Show the menu title and a short introduction. */}
       <header className="veg-simple-header">
         <p className="veg-eyebrow">AURELIA VEGETARIAN COLLECTION</p>
         <h1>THE VEGETARIAN COLLECTION</h1>
         <p>Fresh flavours. Thoughtfully crafted.</p>
       </header>
 
+      {/* Display the dishes as a grid of cards. */}
       <section className="veg-menu-section">
         <div className="veg-grid">
 
+          {/* Create one card for each dish in the list. */}
           {vegDishes.map((dish) => (
             <article className="veg-dish-card" key={dish.id}>
 
@@ -286,16 +292,17 @@ function Veg() {
                   </span>
                 </div>
 
+                {/* Add this dish to the cart and show a confirmation message. */}
                 <button
-  className="add-cart-button"
-  onClick={() => {
-    dispatch(addToCart(dish));
-    toast.success(`${dish.name} added to cart!`);
-  }}
->
-  Add to Cart
-</button>
-               
+                  className="add-cart-button"
+                  onClick={() => {
+                    dispatch(addToCart(dish));
+                    toast.success(`${dish.name} added to cart!`);
+                  }}
+                >
+                  Add to Cart
+                </button>
+
               </div>
             </article>
           ))}
@@ -303,13 +310,16 @@ function Veg() {
         </div>
       </section>
 
+      {/* Show the Aurelia name and closing message at the bottom of the page. */}
       <footer className="veg-simple-footer">
         <h2>AURELIA</h2>
         <p>THE ART OF DINING</p>
         <span>Crafted with elegance. Served with love.</span>
       </footer>
+
+      {/* Show a temporary message after a dish is added to the cart. */}
       <ToastContainer position="bottom-center" autoClose={1000} />
-	
+
     </main>
   );
 }

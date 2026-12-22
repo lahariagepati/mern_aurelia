@@ -14,23 +14,30 @@ import {
 
 import "./Cart.css";
 
+// This component displays the cart, order total, and payment QR code.
 function Cart() {
+  // This hook lets the component send actions to the Redux store.
   const dispatch = useDispatch();
+
+  // This hook reads the cart items from the Redux store.
   const cartItems = useSelector((state) => state.cart);
 
+  // Add each item's price times its quantity to get the order amount.
   const totalAmount = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   );
 
+  // Add the quantities of all items to get the number of items in the cart.
   const totalItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  // Create a UPI payment link using the current order amount.
   const upiLink = `upi://pay?pa=9177448097@ybl&pn=srinitha&am=${totalAmount.toFixed(2)}&cu=INR`;
 
-  // REMOVE ITEM
+  // Remove the selected dish and show a confirmation message.
   const handleRemove = (dish) => {
     dispatch(removeFromCart(dish.id));
 
@@ -39,7 +46,7 @@ function Cart() {
     });
   };
 
-  // CLEAR CART
+  // Clear all cart items, unless the cart is already empty.
   const handleClearCart = () => {
     if (cartItems.length === 0) return;
 
@@ -50,7 +57,7 @@ function Cart() {
     });
   };
 
-  // INCREASE QUANTITY
+  // Add one to the selected dish's quantity and show a message.
   const handleIncrease = (dish) => {
     dispatch(increaseQuantity(dish.id));
 
@@ -59,7 +66,8 @@ function Cart() {
     });
   };
 
-  // DECREASE QUANTITY
+  // Subtract one from the quantity if it is above one.
+  // If it is already one, show a message instead.
   const handleDecrease = (dish) => {
     if (dish.quantity > 1) {
       dispatch(decreaseQuantity(dish.id));
@@ -77,14 +85,14 @@ function Cart() {
   return (
     <div className="cart-page">
 
-      {/* PAGE HEADING */}
-
+      {/* Show the cart page title and a short message. */}
       <div className="cart-heading">
         <span>YOUR SELECTION</span>
         <h1>Shopping Cart</h1>
         <p>Every flavour deserves a place at your table.</p>
       </div>
 
+      {/* Show an empty-cart message when there are no items. */}
       {cartItems.length === 0 ? (
 
         /* EMPTY CART */
@@ -99,10 +107,10 @@ function Cart() {
 
         <div className="cart-layout">
 
-          {/* CART ITEMS */}
-
+          {/* Show each cart item with its image, price, and controls. */}
           <div className="cart-items">
 
+            {/* Create one cart row for each dish. */}
             {cartItems.map((dish) => (
 
               <div className="cart-item" key={dish.id}>
@@ -121,8 +129,7 @@ function Cart() {
                     ₹{dish.price}
                   </p>
 
-                  {/* QUANTITY */}
-
+                  {/* Let the user decrease or increase this dish's quantity. */}
                   <div className="quantity-controls">
 
                     <button
@@ -145,8 +152,7 @@ function Cart() {
 
                   </div>
 
-                  {/* REMOVE */}
-
+                  {/* Remove this dish from the cart. */}
                   <button
                     type="button"
                     className="remove-cart-button"
@@ -157,6 +163,7 @@ function Cart() {
 
                 </div>
 
+                {/* Show the price for this dish at its current quantity. */}
                 <div className="item-total">
                   ₹{(dish.price * dish.quantity).toFixed(2)}
                 </div>
@@ -167,8 +174,7 @@ function Cart() {
 
           </div>
 
-          {/* ORDER SUMMARY */}
-
+          {/* Show the item count, subtotal, and cart actions. */}
           <div className="cart-summary">
 
             <h2>Order Summary</h2>
@@ -190,6 +196,7 @@ function Cart() {
               <strong>₹{totalAmount.toFixed(2)}</strong>
             </div>
 
+            {/* Clear every item from the cart. */}
             <button
               type="button"
               className="clear-cart-button"
@@ -198,8 +205,7 @@ function Cart() {
               Clear Entire Cart
             </button>
 
-            {/* UPI PAYMENT */}
-
+            {/* Show a QR code that customers can scan to pay by UPI. */}
             <div className="qr-payment">
 
               <h2>Scan & Pay</h2>
@@ -228,10 +234,9 @@ function Cart() {
 
       )}
 
-      {/* AUTOMATIC TOAST NOTIFICATIONS */}
-
+      {/* Display temporary messages after cart actions. */}
       <ToastContainer position="bottom-center" autoClose={2000} />
-	
+
     </div>
   );
 }

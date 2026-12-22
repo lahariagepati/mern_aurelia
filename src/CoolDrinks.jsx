@@ -5,6 +5,7 @@ import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
 import "./CoolDrinks.css";
 
+// Store the drinks and their details for display on the page.
 const coolDrinks = [
   {
     id: 101,
@@ -248,9 +249,12 @@ const coolDrinks = [
   }
 ];
 
+// This component displays the drinks menu and lets customers add drinks to the cart.
 function CoolDrinks() {
+  // This hook gives the component a way to send actions to the Redux store.
   const dispatch = useDispatch();
 
+  // Add the selected drink to the cart and show a confirmation message.
   const handleAddToCart = (drink) => {
     dispatch(addToCart(drink));
 
@@ -262,20 +266,19 @@ function CoolDrinks() {
   return (
     <main className="cool-page">
 
-      {/* HEADER */}
-
+      {/* Show the drinks page title and introduction. */}
       <header className="cool-simple-header">
         <p className="cool-eyebrow">AURELIA REFRESHMENT COLLECTION</p>
         <h1>THE COOL DRINKS COLLECTION</h1>
         <p>Refreshing moments. Beautifully served.</p>
       </header>
 
-      {/* DRINKS GRID */}
-
+      {/* Display the drinks as a grid of cards. */}
       <section className="cool-menu-section">
 
         <div className="cool-grid">
 
+          {/* Create one card for each drink in the list. */}
           {coolDrinks.map((drink) => (
 
             <article className="cool-drink-card" key={drink.id}>
@@ -306,6 +309,7 @@ function CoolDrinks() {
                   </span>
                 </div>
 
+                {/* Add this drink to the cart when clicked. */}
                 <button
                   type="button"
                   className="cool-add-cart-button"
@@ -324,16 +328,14 @@ function CoolDrinks() {
 
       </section>
 
-      {/* FOOTER */}
-
+      {/* Show the Aurelia name and closing message at the bottom of the page. */}
       <footer className="cool-simple-footer">
         <h2>AURELIA</h2>
         <p>THE ART OF DINING</p>
         <span>Crafted with elegance. Served with love.</span>
       </footer>
 
-      {/* TOAST */}
-
+      {/* Show temporary messages after a drink is added to the cart. */}
       <ToastContainer
         position="bottom-center"
         autoClose={1000}

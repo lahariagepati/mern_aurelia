@@ -4,7 +4,9 @@ import { useForm } from "react-hook-form";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+// This component shows the registration form and saves new users.
 function Register() {
+  // This hook manages the form fields, validation, errors, and reset action.
   const {
     register,
     handleSubmit,
@@ -13,9 +15,11 @@ function Register() {
     formState: { errors }
   } = useForm();
 
+  // Check the submitted details and save the new user if they are valid.
   const registerLogics = (userdata) => {
     let users = [];
 
+    // Read the saved users from the browser and make sure the data is a list.
     try {
       const storedUsers = JSON.parse(
         localStorage.getItem("users") || "[]"
@@ -27,10 +31,12 @@ function Register() {
 
       users = storedUsers;
     } catch (error) {
+      // Stop registration if the saved user data cannot be read.
       toast.error("Unable to read saved users.");
       return;
     }
 
+    // Check whether another account already uses this email.
     const emailExists = users.some(
       (user) =>
         typeof user?.email === "string" &&
@@ -39,6 +45,7 @@ function Register() {
     );
 
     if (emailExists) {
+      // Show the email error beside the field and as a notification.
       setError("email", {
         type: "manual",
         message: "Email already registered!"
@@ -48,6 +55,7 @@ function Register() {
       return;
     }
 
+    // Check whether another account already uses this username.
     const nameExists = users.some(
       (user) =>
         typeof user?.name === "string" &&
@@ -56,6 +64,7 @@ function Register() {
     );
 
     if (nameExists) {
+      // Show the username error beside the field and as a notification.
       setError("name", {
         type: "manual",
         message: "Username already exists!"
@@ -65,24 +74,29 @@ function Register() {
       return;
     }
 
+    // Add the new user to the saved list in the browser.
     try {
       users.push(userdata);
       localStorage.setItem("users", JSON.stringify(users));
     } catch (error) {
+      // Stop and notify the user if the new account cannot be saved.
       toast.error("Unable to save registration.");
       return;
     }
 
+    // Confirm registration and clear the form fields.
     toast.success("Registration successful!");
     reset();
   };
 
+  // Show a message when the form fields fail validation.
   const onInvalid = () => {
     toast.error("Please correct the highlighted fields.");
   };
 
   return (
     <>
+      {/* Display temporary messages about registration and validation. */}
       <ToastContainer
         position="top-right"
         autoClose={3000}
@@ -90,14 +104,15 @@ function Register() {
         closeOnClick
       />
 
+      {/* Validate the fields before calling the registration function. */}
       <form
-  className="register-form"
-  onSubmit={handleSubmit(registerLogics, onInvalid)}
-  noValidate
->
+        className="register-form"
+        onSubmit={handleSubmit(registerLogics, onInvalid)}
+        noValidate
+      >
         <h2>Registration Form</h2>
 
-        {/* Username */}
+        {/* Check the username's length and allowed characters. */}
         <label htmlFor="name">Username</label>
         <br />
         <input
@@ -128,7 +143,7 @@ function Register() {
         )}
         <br /><br />
 
-        {/* Password */}
+        {/* Check that the password meets the required rules. */}
         <label htmlFor="password">Password</label>
         <br />
         <input
@@ -155,7 +170,7 @@ function Register() {
         )}
         <br /><br />
 
-        {/* Email */}
+        {/* Check that the email is present and has a valid format. */}
         <label htmlFor="email">Email</label>
         <br />
         <input
@@ -178,7 +193,7 @@ function Register() {
         )}
         <br /><br />
 
-        {/* Phone number */}
+        {/* Check that the phone number is a valid 10-digit Indian mobile number. */}
         <label htmlFor="phone">Phone Number</label>
         <br />
         <input
